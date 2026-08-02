@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engagement Carpool Organizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="ring">&#128141;</span>
+      <input id="titleInput" class="title-input" type="text" aria-label="Event title" />
+    </div>
+    <div class="topbar-actions">
+      <button class="btn export-btn" id="exportPdfBtn">&#11015; Export PDF</button>
+      <div class="save-status" id="saveStatus">
+        <span class="dot"></span><span id="saveText">Saved</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: inputs / editors -->
+    <section class="panel panel-left" aria-label="Inputs">
+      <div class="panel-scroll">
+
+        <div class="editor-block">
+          <div class="editor-head">
+            <h2>&#128663; Cars</h2>
+            <button class="btn btn-primary" id="addCarBtn">+ Add car</button>
+          </div>
+          <p class="hint">First person is the driver. Each car seats up to 5.
+             Use the toggles to mark a driver, who hasn't confirmed (XXX),
+             or who has their own car.</p>
+          <div id="carEditors" class="car-editors"></div>
+        </div>
+
+        <div class="editor-block">
+          <div class="editor-head">
+            <h2>&#10067; Not Sure</h2>
+            <button class="btn" id="addUnconfirmedBtn">+ Add person</button>
+          </div>
+          <p class="hint">People you're not yet sure will come.</p>
+          <div id="unconfirmedEditor" class="simple-list"></div>
+        </div>
+
+        <div class="editor-block">
+          <div class="editor-head">
+            <h2>&#128586; Needs a Ride</h2>
+            <button class="btn" id="addNeedRideBtn">+ Add person</button>
+          </div>
+          <p class="hint">People confirmed but not yet assigned to a car.</p>
+          <div id="needRideEditor" class="simple-list"></div>
+        </div>
+
+        <div class="editor-block">
+          <div class="editor-head">
+            <h2>&#9989; Coming On Their Own</h2>
+            <button class="btn" id="addSelfArrangedBtn">+ Add person</button>
+          </div>
+          <p class="hint">Definitely coming &ndash; they'll handle their own ride.</p>
+          <div id="selfArrangedEditor" class="simple-list"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RIGHT: visualization -->
+    <section class="panel panel-right" aria-label="Visualization">
+      <div class="panel-scroll">
+
+        <div class="counters" id="counters"></div>
+
+        <h3 class="viz-heading">&#128663; Cars</h3>
+        <div id="carsViz" class="cars-viz"></div>
+
+        <div class="viz-columns">
+          <div class="viz-col">
+            <h3 class="viz-heading">&#10067; Not Sure
+              <span class="count-badge" id="unconfirmedCount">0</span></h3>
+            <div id="unconfirmedViz" class="people-viz"></div>
+          </div>
+          <div class="viz-col">
+            <h3 class="viz-heading">&#128586; Needs a Ride
+              <span class="count-badge" id="needRideCount">0</span></h3>
+            <div id="needRideViz" class="people-viz"></div>
+          </div>
+          <div class="viz-col">
+            <h3 class="viz-heading">&#9989; Coming On Their Own
+              <span class="count-badge" id="selfArrangedCount">0</span></h3>
+            <div id="selfArrangedViz" class="people-viz"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

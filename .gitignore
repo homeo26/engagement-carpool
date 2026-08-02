@@ -1,0 +1,20 @@
+# Real guest list — kept private, not committed.
+# The app seeds from data.example.yaml on first run (copied to data.yaml).
+data.yaml
+data.yaml.tmp
+
+# Runtime / logs
+server.log
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

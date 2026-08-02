@@ -1,0 +1,44 @@
+# Sample data. On first run, server.py copies this to data.yaml if data.yaml
+# is missing. Edit everything from the web UI — it auto-saves back to data.yaml.
+title: Our Engagement – Carpool Plan
+cars:
+  - id: car1
+    name: Car 1
+    people:
+      - name: Sam Rivera
+        driver: true
+        confirmed: true
+        gender: M
+      - name: Alex Chen
+        driver: false
+        confirmed: true
+        gender: F
+      - name: Jordan Lee
+        driver: false
+        confirmed: true
+        gender: M
+      - name: Taylor Brooks
+        driver: false
+        confirmed: false
+        gender: F
+  - id: car2
+    name: Car 2
+    people:
+      - name: Morgan Diaz
+        driver: true
+        confirmed: true
+        gender: F
+      - name: Casey Kim
+        driver: false
+        confirmed: true
+        gender: M
+unconfirmed:
+  - name: Riley Park
+    gender: M
+needRide:
+  - name: Jamie Fox
+    hasCar: false
+    gender: F
+selfArranged:
+  - name: Chris Walsh
+    gender: M
